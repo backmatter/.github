@@ -1,0 +1,31 @@
+name: Verify a release candidate
+description: Checks that the tag, the version and the main branch agree, and that all crates can be published.
+inputs:
+  package:
+    description: The crate whose version is the version of the release.
+    required: true
+  crates:
+    description: All crates to publish, in this order, separated by spaces.
+    required: true
+outputs:
+  version:
+    description: Such as 1.2.3.
+    value: ${{ steps.verify.outputs.version }}
+  tag:
+    description: Such as v1.2.3.
+    value: ${{ steps.verify.outputs.tag }}
+runs:
+  using: composite
+  steps:
+    - name: Check out complete history
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Verify release metadata and crates
+      id: verify
+      shell: bash
+      env:
+        PACKAGE: ${{ inputs.package }}
+        CRATES: ${{ inputs.crates }}
+      run: '"$GITHUB_ACTION_PATH/verify.sh"'
