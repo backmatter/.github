@@ -20,9 +20,9 @@ if [[ "$GITHUB_REF" == refs/tags/* ]]; then
   fi
 fi
 read -ra names <<<"$CRATES"
-for crate in "${names[@]}"; do
-  cargo publish --dry-run --package "$crate" --locked
-done
+# Together, because one of them may need the new version of another, which
+# crates.io does not have yet.
+cargo publish --dry-run --locked "${names[@]/#/--package=}"
 {
   echo "version=$version"
   echo "tag=$tag"
