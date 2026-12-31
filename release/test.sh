@@ -55,7 +55,7 @@ export PACKAGE=tool CRATES="one two" VERSION=1.2.3 GITHUB_REF=refs/tags/v1.2.3 G
 fresh
 "$here/verify/verify.sh"
 expect "a good tag" "version=1.2.3 tag=v1.2.3" "$(xargs <"$GITHUB_OUTPUT")"
-expect "all crates are tried" "cargo publish --dry-run --package one --locked cargo publish --dry-run --package two --locked" "$(xargs <"$CALLS")"
+expect "all crates are tried together" "cargo publish --dry-run --locked --package=one --package=two" "$(xargs <"$CALLS")"
 refuses "a commit that is not on main" env GITHUB_SHA="$beside" "$here/verify/verify.sh"
 refuses "another version" env VERSION=1.2.4 "$here/verify/verify.sh"
 refuses "a preview" env VERSION=1.2.3-rc.1 "$here/verify/verify.sh"
