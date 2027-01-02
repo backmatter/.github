@@ -5,6 +5,14 @@ Backmatter builds tools for the supporting layer around scientific research.
 The paper is the main work.  
 We build what surrounds it: the infrastructure for writing, citing, organizing, rendering, reviewing, and publishing scientific knowledge.
 
+## What we build
+
+- [Citet](https://citet.eu): a collaborative LaTeX editor with end-to-end encrypted papers and a library for references. There is a [desktop app](https://citet.eu/download) for Windows, macOS and Linux. The online service is in a closed pilot, and Citet itself is not open source.
+- [Loadclass](https://loadclass.eu): LaTeX templates for papers, theses and presentations.
+- [texe](https://github.com/backmatter/texe): create, build and work on a LaTeX paper from the terminal.
+- [tex-ls](https://github.com/backmatter/tex-ls): a language server, formatter and linter for LaTeX.
+- [pqty](https://github.com/backmatter/pqty): a dependency and environment manager for LaTeX that works with any engine.
+
 ## Why Backmatter
 
 In a research paper, the backmatter is not the main argument. It is the structure that makes the work traceable, reusable, and complete: references, notes, appendices, indexes, metadata, acknowledgements, and supporting material.
